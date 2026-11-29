@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samsuddin Khan - Competitive Programmer & Developer</title>
+    <title>Samsuddin Khan | SQL Developer & Database Developer</title>
     <link rel="icon" type="image/svg+xml" href="/vite.svg">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
@@ -86,20 +86,21 @@
                             <span class="window-title">competitive_programming.py</span>
                         </div>
                         <div class="code-content">
-    <pre><code><span class="code-comment"># Solving problems, one algorithm at a time</span>
-    <span class="code-keyword">import</span> <span class="code-string">algorithm</span>  <span class="code-comment"># hypothetical module for algorithms</span>
-
-    <span class="code-keyword">def</span> <span class="code-function">main</span>():
-        passion = <span class="code-string">"competitive programming"</span>
-        <span class="code-keyword">while</span> <span class="code-keyword">True</span>:
-            solve_problems()
-            learn_algorithms()
-            <span class="code-keyword">if</span> contest_available():
-            participate()
-
-    <span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
-        main()
-                            </code></pre>
+<pre><code><span class="code-comment">-- Best-selling product in each region</span>
+<span class="code-keyword">WITH</span> ranked <span class="code-keyword">AS</span> (
+  <span class="code-keyword">SELECT</span> region, product,
+         <span class="code-function">SUM</span>(amount) <span class="code-keyword">AS</span> revenue,
+         <span class="code-function">ROW_NUMBER</span>() <span class="code-keyword">OVER</span> (
+           <span class="code-keyword">PARTITION BY</span> region
+           <span class="code-keyword">ORDER BY</span> <span class="code-function">SUM</span>(amount) <span class="code-keyword">DESC</span>
+         ) <span class="code-keyword">AS</span> rn
+  <span class="code-keyword">FROM</span>   dbo.Sales
+  <span class="code-keyword">WHERE</span>  order_date &gt;= <span class="code-string">@quarter_start</span>
+  <span class="code-keyword">GROUP BY</span> region, product
+)
+<span class="code-keyword">SELECT</span> region, product, revenue
+<span class="code-keyword">FROM</span>   ranked
+<span class="code-keyword">WHERE</span>  rn = <span class="code-number">1</span>;</code></pre>
                         </div>
 
                     </div>
@@ -126,17 +127,17 @@
                         you’ll find me playing chess, football, or volleyball — because strategy and teamwork aren’t just for computers.</p>
                     <div class="about-stats">
                         <div class="stat-item">
-                            <span class="stat-number">200+</span>
-                            <span class="stat-label">Problems Solved</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">10+</span>
-                            <span class="stat-label">Contests Participated</span>
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">SQL queries in my course database project</span>
                         </div>
                         <div class="stat-item">
                             <span class="stat-number">5+</span>
-                            <span class="stat-label">Projects Completed</span>
+                            <span class="stat-label">Databases: SQL Server, PostgreSQL, Oracle, PL/SQL, MySQL</span>
                         </div>
+                        <!-- <div class="stat-item">
+                            <span class="stat-number">5+</span>
+                            <span class="stat-label">Projects Completed</span>
+                        </div> -->
                     </div>
                 </div>
                 <div class="about-image">
@@ -151,11 +152,11 @@
                         <div class="profile-info">
                             <div class="info-item">
                                 <i class="fas fa-map-marker-alt"></i>
-                                <span>Maharashtra</span>
+                                <span>Mumbai, Maharashtra</span>
                             </div>
                             <div class="info-item">
-                                <i class="fas fa-graduation-cap"></i>
-                                <span>Computer Science</span>
+                                <i class="fas fa-laptop-code"></i>
+                                <span>SQL Developer</span>
                             </div>
                             
                         </div>
@@ -172,67 +173,110 @@
             <div class="skills-grid">
                 <div class="skill-category">
                     <h3 class="category-title">
-                        <i class="fas fa-code"></i>
-                        Programming Languages
+                        <i class="fas fa-database"></i>
+                       Databases
                     </h3>
                     <div class="skills-list">
                         
                         <div class="skill-item">
-                            <span class="skill-name">Python</span>
+                            <span class="skill-name">MS SQL Server</span>
                             <div class="skill-bar">
                                 <div class="skill-progress" data-width="90%"></div>
                             </div>
                         </div> 
                         <div class="skill-item">
-                            <span class="skill-name">SQL</span>
+                            <span class="skill-name">PostgreSQL</span>
                             <div class="skill-bar">
                                 <div class="skill-progress" data-width="80%"></div>
                             </div>
                         </div>
                         <div class="skill-item">
-                            <span class="skill-name">C++</span>
+                            <span class="skill-name">Python</span>
                             <div class="skill-bar">
                                 <div class="skill-progress" data-width="65%"></div>
                             </div>
-                        </div>                       
+                        </div>  
+                        <div class="skill-item">
+                            <span class="skill-name">Azure</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="65%"></div>
+                            </div>
+                        </div>  
                     </div>
                 </div>
                 
                 <div class="skill-category">
                     <h3 class="category-title">
                         <i class="fas fa-project-diagram"></i>
-                        Algorithms & DS
+                         SQL and database design
                     </h3>
                     <div class="skills-tags">
-                        <span class="skill-tag">Dynamic Programming</span>
-                        <span class="skill-tag">Graph Algorithms</span>
-                        <span class="skill-tag">Tree Structures</span>
-                        <span class="skill-tag">Greedy Algorithms</span>
-                        <span class="skill-tag">Number Theory</span>
-                        <span class="skill-tag">String Algorithms</span>
-                        <span class="skill-tag">Geometry</span>
-                        <span class="skill-tag">Binary Search</span>
+                        <span class="skill-tag">T-SQL</span>
+                        <span class="skill-tag">Stored Procedures</span>
+                        <span class="skill-tag">Views</span>
+                        <span class="skill-tag">Triggers</span>
+                        <span class="skill-tag">CTEs</span>
+                        <span class="skill-tag">Joins</span>
+                        <span class="skill-tag">Subqueries</span>
+                        <span class="skill-tag">Window Functions</span>
+                        <span class="skill-tag">Query Optimization</span>
+                        <span class="skill-tag">Indexing</span>
+                        <span class="skill-tag">Database Design</span>
+                        <span class="skill-tag">Normalization</span>
                     </div>
                 </div>
                 
                 <div class="skill-category">
                     <h3 class="category-title">
                         <i class="fas fa-tools"></i>
-                        Technologies & Tools
+                        Programming and web
                     </h3>
                     <div class="skills-tags">
                         <!-- <span class="skill-tag">React</span> -->
                         <!-- <span class="skill-tag">Node.js</span> -->
-                        <span class="skill-tag">Linux</span>
                         <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">Matplotlib</span>
-                        <span class="skill-tag"> pandas</span>
-                        <span class="skill-tag">NumPy</span>
-                        <span class="skill-tag">Canvas</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">JavaScript</span>
+                       
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
                     </div>
                 </div>
                 
             </div>
+            <br>
+
+            <div class="skills-grid">
+
+                
+
+                <div class="skill-category">
+                    <h3 class="category-title">
+                        <i class="fas fa-screwdriver-wrench"></i> Tools</h3>
+                    <div class="skills-tags">
+                        <span class="skill-tag">SQL Server Management Studio</span>
+                        <span class="skill-tag">pgAdmin 4</span>
+                         <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">Jupyter Notebook</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3 class="category-title">
+                        <i class="fas fa-gears"></i> Data engineering</h3>
+                    <div class="skills-tags">
+                        <span class="skill-tag">ETL concepts</span>
+                        <span class="skill-tag">Data Cleaning</span>
+                        <span class="skill-tag">Data Transformation</span>
+                        <span class="skill-tag">Data Validation</span>
+                        <span class="skill-tag skill-tag-learning">Data Warehousing (learning)</span>
+                    </div>
+            </div>
+
+            
         </div>
     </section>
 
@@ -257,7 +301,7 @@
                             </div>
                             <div class="info-item">
                                 <i class="fas fa-map-marker-alt"></i>
-                                <span>Maharashtra</span>
+                                <span>Palghar, Maharashtra</span>
                             </div>
                             <div class="info-item">
                                 <i class="fas fa-star"></i>
@@ -281,7 +325,7 @@
                             </div>
                             <div class="info-item">
                                 <i class="fas fa-map-marker-alt"></i>
-                                <span>Maharashtra</span>
+                                <span>Boisar, Maharashtra</span>
                             </div>
                             <div class="info-item">
                                 <i class="fas fa-star"></i>
@@ -305,7 +349,7 @@
                             </div>
                             <div class="info-item">
                                 <i class="fas fa-map-marker-alt"></i>
-                                <span>Maharashtra</span>
+                                <span>Boisar, Maharashtra</span>
                             </div>
                             <div class="info-item">
                                 <i class="fas fa-star"></i>
@@ -340,11 +384,12 @@
                         filtering, making it easier for readers to find books that match their interests.
                     </p>
                     <div class="project-tech">
-                        <span class="tech-tag">HTML</span>
-                        <span class="tech-tag">CSS</span>
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">NumPy</span>
+                         <span class="tech-tag">Python</span>
                         <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">SQLite</span>
                     </div>
                 </div>
 
@@ -365,11 +410,11 @@
                         ensuring crop protection and reducing manual monitoring.
                     </p>
                     <div class="project-tech">
-                        <span class="tech-tag">HTML</span>
-                        <span class="tech-tag">CSS</span>
-                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">ESP32</span>
+                        <span class="tech-tag">IoT</span>
+                        <span class="tech-tag">C++</span>
                         <span class="tech-tag">API</span>
-                        <span class="tech-tag">Animation</span>
+                        <!-- <span class="tech-tag">Animation</span> -->
                     </div>
                 </div>
 
@@ -394,7 +439,7 @@
                         <span class="tech-tag">JavaScript</span>
                         <span class="tech-tag">API</span>
                         <span class="tech-tag">Animation</span>
-                        <span class="tech-tag">Chart.js </span>
+                        <!-- <span class="tech-tag">Chart.js </span> -->
                     </div>
                 </div>
 
@@ -415,12 +460,10 @@
                         the dashboard makes complex data easy to understand for decision-making.
                     </p>
                     <div class="project-tech">
-                        <span class="tech-tag">HTML</span>
-                        <span class="tech-tag">CSS</span>
-                        <span class="tech-tag">JavaScript</span>
                         <span class="tech-tag">Excel</span>
+                        <span class="tech-tag">DAX</span>
                         <span class="tech-tag">Power BI </span>
-                        <span class="tech-tag">Chart.js </span>
+                        <!-- <span class="tech-tag">Chart.js </span> -->
                     </div>
                 </div>                
             </div>
@@ -431,7 +474,7 @@
 
     <section id="achievements" class="achievements">
         <div class="container">
-            <h2 class="section-title">Competitive Programming Achievements</h2>
+            <h2 class="section-title">Programming Achievements</h2>
             <br>
             <div class="achievements-grid">
                 <div class="achievement-card">
@@ -505,9 +548,9 @@
                 <div class="contact-info">
                     <h3>Let's Connect!</h3>
                     <p>
-                        I'm always excited to discuss new opportunities, collaborate on interesting projects, 
-                        or just chat about algorithms and competitive programming.
-                    </p>
+                        I'm open to conversations about SQL development and data engineering roles.
+                        Send a message or reach me on any channel below.
+                   </p>
                     <div class="contact-methods">
                         <div class="contact-method">
                             <i class="fas fa-envelope"></i>
@@ -522,8 +565,8 @@
                             <span>https://github.com/Samsuddin11</span>
                         </div>
                         <div class="contact-method">
-                            <i class="fas fa-code"></i>
-                            <!-- <span>https://codeforces.com/profile/prachisharma9506</span> -->
+                            <i class="fas fa-location-dot"></i>
+                            <span>Vikhroli, Mumbai, Maharashtra 400079</span>
                         </div>
                     </div>
                 </div>
@@ -547,7 +590,7 @@
                         <div class="form-group">
                             <textarea name="message" placeholder="Message" rows="5" required></textarea>
                         </div>
-                        <button type="submit">Submit</button>
+                        <button type="submit">Submit Message</button>
                         <br>
                     </form>
                     </div>
