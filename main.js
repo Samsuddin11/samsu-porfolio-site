@@ -71,12 +71,10 @@ backToTopBtn.addEventListener('click', () => {
 // Typing animation for hero section
 const typedTextSpan = document.querySelector('.typed-text');
 const textArray = [
-    'Web Developer',
-    'Full Stack Python Developer',
     'SQL Developer',
-    'Algorithm Enthusiast',
-    'Problem Solver'
-    
+    'Database Developer',
+    'T-SQL Developer',
+    'Aspiring Data Engineer'  
 ];
 const typingDelay = 100;
 const erasingDelay = 50;
