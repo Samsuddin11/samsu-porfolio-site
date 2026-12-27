@@ -102,21 +102,21 @@
                             <span class="window-title">competitive_programming.py</span>
                         </div>
                         <div class="code-content">
-                            <pre><code><span class="code-comment">-- Best-selling product in each region</span>
-                            <span class="code-keyword">WITH</span> ranked <span class="code-keyword">AS</span> (
-                              <span class="code-keyword">SELECT</span> region, product,
-                                     <span class="code-function">SUM</span>(amount) <span class="code-keyword">AS</span> revenue,
-                                     <span class="code-function">ROW_NUMBER</span>() <span class="code-keyword">OVER</span> (
-                                       <span class="code-keyword">PARTITION BY</span> region
-                                       <span class="code-keyword">ORDER BY</span> <span class="code-function">SUM</span>(amount) <span class="code-keyword">DESC</span>
-                                     ) <span class="code-keyword">AS</span> rn
-                              <span class="code-keyword">FROM</span>   dbo.Sales
-                              <span class="code-keyword">WHERE</span>  order_date &gt;= <span class="code-string">@quarter_start</span>
-                              <span class="code-keyword">GROUP BY</span> region, product
-                            )
-                            <span class="code-keyword">SELECT</span> region, product, revenue
-                            <span class="code-keyword">FROM</span>   ranked
-                            <span class="code-keyword">WHERE</span>  rn = <span class="code-number">1</span>;</code></pre>
+<pre><code><span class="code-comment">-- Best-selling product in each region</span>
+<span class="code-keyword">WITH</span> ranked <span class="code-keyword">AS</span> (
+  <span class="code-keyword">SELECT</span> region, product,
+         <span class="code-function">SUM</span>(amount) <span class="code-keyword">AS</span> revenue,
+         <span class="code-function">ROW_NUMBER</span>() <span class="code-keyword">OVER</span> (
+           <span class="code-keyword">PARTITION BY</span> region
+           <span class="code-keyword">ORDER BY</span> <span class="code-function">SUM</span>(amount) <span class="code-keyword">DESC</span>
+         ) <span class="code-keyword">AS</span> rn
+  <span class="code-keyword">FROM</span>   dbo.Sales
+  <span class="code-keyword">WHERE</span>  order_date &gt;= <span class="code-string">@quarter_start</span>
+  <span class="code-keyword">GROUP BY</span> region, product
+)
+<span class="code-keyword">SELECT</span> region, product, revenue
+<span class="code-keyword">FROM</span>   ranked
+<span class="code-keyword">WHERE</span>  rn = <span class="code-number">1</span>;</code></pre>
                         </div>
 
                     </div>
