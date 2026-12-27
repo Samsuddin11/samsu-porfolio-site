@@ -3,10 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samsuddin Khan | SQL Developer & Database Developer</title>
+    <title>Samsuddin Khan | SQL Developer & Database Developer | Microsoft SQL Server</title>
+    <meta name="description" content="Samsuddin Khan is a SQL Developer and Database Developer working with Microsoft SQL Server, T-SQL, stored procedures and Power BI. Open to SQL Developer, Database Developer, Junior ETL and Junior Data Engineer roles.">
+    <meta name="keywords" content="SQL Developer, Database Developer, Microsoft SQL Server Developer, T-SQL Developer, Stored Procedures, Database Development, Power BI Developer, Junior ETL Developer">
+    <meta name="author" content="Samsuddin Khan">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Samsuddin Khan | SQL Developer & Database Developer">
+    <meta property="og:description" content="Microsoft SQL Server, T-SQL, stored procedures and database design. Expanding into Python, ETL and data engineering.">
+    
+   
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234c8dff'/%3E%3Ctext x='16' y='22' font-size='16' font-family='monospace' 
+        font-weight='700' text-anchor='middle' fill='%230e1520'%3ESK%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="icon" type="image/svg+xml" href="/vite.svg">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./Style2.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
         button[type="submit"] {     color: #000000;
@@ -39,6 +54,7 @@
             <div class="nav-menu" id="nav-menu">
                 <a href="#home" class="nav-link">Home</a>
                 <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
                 <a href="#skills" class="nav-link">Skills</a>
                 <a href="#education" class="nav-link">Education</a>
                 <a href="#projects" class="nav-link">Projects</a>
@@ -86,21 +102,21 @@
                             <span class="window-title">competitive_programming.py</span>
                         </div>
                         <div class="code-content">
-<pre><code><span class="code-comment">-- Best-selling product in each region</span>
-<span class="code-keyword">WITH</span> ranked <span class="code-keyword">AS</span> (
-  <span class="code-keyword">SELECT</span> region, product,
-         <span class="code-function">SUM</span>(amount) <span class="code-keyword">AS</span> revenue,
-         <span class="code-function">ROW_NUMBER</span>() <span class="code-keyword">OVER</span> (
-           <span class="code-keyword">PARTITION BY</span> region
-           <span class="code-keyword">ORDER BY</span> <span class="code-function">SUM</span>(amount) <span class="code-keyword">DESC</span>
-         ) <span class="code-keyword">AS</span> rn
-  <span class="code-keyword">FROM</span>   dbo.Sales
-  <span class="code-keyword">WHERE</span>  order_date &gt;= <span class="code-string">@quarter_start</span>
-  <span class="code-keyword">GROUP BY</span> region, product
-)
-<span class="code-keyword">SELECT</span> region, product, revenue
-<span class="code-keyword">FROM</span>   ranked
-<span class="code-keyword">WHERE</span>  rn = <span class="code-number">1</span>;</code></pre>
+                            <pre><code><span class="code-comment">-- Best-selling product in each region</span>
+                            <span class="code-keyword">WITH</span> ranked <span class="code-keyword">AS</span> (
+                              <span class="code-keyword">SELECT</span> region, product,
+                                     <span class="code-function">SUM</span>(amount) <span class="code-keyword">AS</span> revenue,
+                                     <span class="code-function">ROW_NUMBER</span>() <span class="code-keyword">OVER</span> (
+                                       <span class="code-keyword">PARTITION BY</span> region
+                                       <span class="code-keyword">ORDER BY</span> <span class="code-function">SUM</span>(amount) <span class="code-keyword">DESC</span>
+                                     ) <span class="code-keyword">AS</span> rn
+                              <span class="code-keyword">FROM</span>   dbo.Sales
+                              <span class="code-keyword">WHERE</span>  order_date &gt;= <span class="code-string">@quarter_start</span>
+                              <span class="code-keyword">GROUP BY</span> region, product
+                            )
+                            <span class="code-keyword">SELECT</span> region, product, revenue
+                            <span class="code-keyword">FROM</span>   ranked
+                            <span class="code-keyword">WHERE</span>  rn = <span class="code-number">1</span>;</code></pre>
                         </div>
 
                     </div>
@@ -166,6 +182,76 @@
         </div>
     </section>
 
+<!-- Experience -->
+<section id="experience" class="experience">
+    <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <ol class="timeline">
+            <li class="timeline-item">
+                <article class="timeline-card">
+                    <header class="timeline-head">
+                        <div>
+                            <h3>SQL Developer</h3>
+                            <p class="timeline-org">
+                                <a href="https://www.epcproman.com/" target="_blank" rel="noopener noreferrer">
+                                    <img src="https://www.google.com/s2/favicons?domain=epcproman.com&amp;sz=128" alt="" width="32" height="32" onerror="this.hidden=true">
+                                    <span>EPCPROMAN Private Limited</span>
+                                </a>
+                            </p>
+                        </div>
+                        <div class="timeline-meta">
+                            <span class="timeline-badge">Current</span>
+                            <span class="timeline-date">Feb 2026 – Present</span>
+                        </div>
+                    </header>
+                    <ul class="timeline-list">
+                        <li>Write and optimize SQL queries in SQL Server using joins, subqueries and CTEs to meet business data requirements.</li>
+                        <li>Develop and maintain views, stored procedures and triggers that support reporting and recurring database operations.</li>
+                        <li>Design and maintain relational databases, keeping data integrity and performance in check.</li>
+                        <li>Clean, transform and validate data to improve the accuracy and reliability of reports.</li>
+                        <li>Apply SQL best practices and performance-tuning techniques to make queries more efficient.</li>
+                        <li>Work with business users to turn requirements into SQL-based solutions.</li>
+                    </ul>
+                    <ul class="timeline-tags" aria-label="Technologies used">
+                        <li>MS SQL Server</li>
+                        <li>T-SQL</li>
+                        <li>Stored Procedures</li>
+                        <li>Views</li>
+                        <li>Triggers</li>
+                        <li>CTEs</li>
+                    </ul>
+                </article>
+            </li>
+
+            <li class="timeline-item">
+                <article class="timeline-card">
+                    <header class="timeline-head">
+                        <div>
+                            <h3>Data Analytics Intern</h3>
+                            <p class="timeline-org">
+                                    <span>InLighnX Global Pvt. Ltd.</span>
+                            </p>
+                        </div>
+                        <div class="timeline-meta">
+                            <span class="timeline-date">Jun 2025 – Jul 2025</span>
+                        </div>
+                    </header>
+                    <ul class="timeline-list">
+                        <li>Built an interactive Power BI sales dashboard using Amazon and retail datasets.</li>
+                        <li>Created custom date tables, DAX measures, KPI cards, charts and slicers.</li>
+                        <li>Analyzed seasonal trends and product performance to deliver actionable business insights.</li>
+                    </ul>
+                    <ul class="timeline-tags" aria-label="Technologies used">
+                        <li>Power BI</li>
+                        <li>DAX</li>
+                        <li>Excel</li>
+                    </ul>
+                </article>
+            </li>
+        </ol>
+    </div>
+</section>
+    
     <!-- Skills Section -->
     <section id="skills" class="skills">
         <div class="container">
@@ -237,7 +323,6 @@
                         <span class="skill-tag">SQL</span>
                         <span class="skill-tag">Python</span>
                         <span class="skill-tag">JavaScript</span>
-                       
                         <span class="skill-tag">HTML</span>
                         <span class="skill-tag">CSS</span>
                     </div>
@@ -247,9 +332,6 @@
             <br>
 
             <div class="skills-grid">
-
-                
-
                 <div class="skill-category">
                     <h3 class="category-title">
                         <i class="fas fa-screwdriver-wrench"></i> Tools</h3>
